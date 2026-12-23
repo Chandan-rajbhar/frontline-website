@@ -15,6 +15,7 @@ import GetAQuote from './pages/GetAQuote';
 import Contact from './pages/Contact';
 import PolicyPage from './pages/PolicyPage';
 import PortfolioCategory from './pages/PortfolioCategory';
+import FrontlineChatbot from './components/FrontlineChatbot';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -83,6 +84,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <FrontlineChatbot />
     </div>
   );
 }
