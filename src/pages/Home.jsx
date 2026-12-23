@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
+import CurvedGallery3D from '../components/CurvedGallery3D';
 import {
   ASSETS,
   CATEGORY_CARDS_ROW_1,
@@ -9,75 +10,6 @@ import {
   VALUE_CARDS,
   HOME_FAQS,
 } from '../data/siteData';
-
-const HERO_CYLINDER_ITEMS = [...ASSETS.heroGallery, ...ASSETS.heroGallery];
-
-function HeroCoverflow() {
-  const [phase, setPhase] = useState(0);
-  const rafRef = useRef(null);
-  const lastTimeRef = useRef(null);
-  const total = HERO_CYLINDER_ITEMS.length;
-  const radius = 660;
-
-  useEffect(() => {
-    const speed = 0.22; // items per second
-    const tick = (time) => {
-      if (lastTimeRef.current !== null) {
-        const dt = (time - lastTimeRef.current) / 1000;
-        setPhase((prev) => (prev + dt * speed) % total);
-      }
-      lastTimeRef.current = time;
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [total]);
-
-  return (
-    <div
-      className="relative w-full h-[300px] sm:h-[340px] lg:h-[370px] flex items-center justify-center select-none pointer-events-none"
-      style={{ perspective: '820px' }}
-    >
-      <div
-        className="relative w-full h-full flex items-center justify-center"
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {HERO_CYLINDER_ITEMS.map((src, idx) => {
-          let d = (idx - phase) % total;
-          if (d > total / 2) d -= total;
-          if (d < -total / 2) d += total;
-
-          const angleDeg = d * 24;
-          if (Math.abs(angleDeg) > 88) return null;
-
-          const angleRad = (angleDeg * Math.PI) / 180;
-          const x = radius * Math.sin(angleRad);
-          const z = radius * (1 - Math.cos(angleRad)) - 170;
-          const rotateY = -angleDeg;
-
-          return (
-            <div
-              key={`${src}-${idx}`}
-              className="absolute w-[205px] h-[205px] sm:w-[235px] sm:h-[235px] lg:w-[255px] lg:h-[255px] overflow-hidden shadow-2xl"
-              style={{
-                transform: `translate3d(${x}px, 0px, ${z}px) rotateY(${rotateY}deg)`,
-                zIndex: Math.round(10 + Math.abs(d) * 10),
-              }}
-            >
-              <img
-                src={src}
-                alt={`Custom Challenge Coin ${(idx % ASSETS.heroGallery.length) + 1}`}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   const [carouselIdx, setCarouselIdx] = useState(0);
@@ -102,9 +34,9 @@ export default function Home() {
     <div className="w-full overflow-hidden">
       {/* Section 1: Hero */}
       <section
-        className="relative w-full min-h-[700px] lg:h-[900px] bg-cover bg-center flex flex-col justify-start pt-12 lg:pt-16 pb-16 overflow-hidden"
+        className="relative w-full min-h-[620px] lg:h-[730px] bg-cover bg-center flex flex-col justify-between pt-8 lg:pt-10 pb-14 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(rgba(12, 11, 11, 0.45), rgba(12, 11, 11, 0.55)), url("${ASSETS.heroBg}")`,
+          backgroundImage: `linear-gradient(rgba(12, 11, 11, 0.55), rgba(12, 11, 11, 0.65)), url("${ASSETS.heroBg}")`,
         }}
       >
         <div className="relative z-20 max-w-[1330px] mx-auto w-full px-6 flex flex-col items-center text-center">
@@ -112,7 +44,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="font-oswald text-[48px] sm:text-[64px] lg:text-[82px] font-normal text-[#f0f0f0] leading-[1.08] uppercase tracking-normal"
+            className="font-oswald text-[44px] sm:text-[62px] lg:text-[78px] font-normal text-[#f0f0f0] leading-[1.06] uppercase tracking-normal"
           >
             FRONTLINE COINS USA
           </motion.h1>
@@ -120,19 +52,19 @@ export default function Home() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-2 font-oswald text-[18px] sm:text-[22px] lg:text-[24px] font-normal text-[#ffffff] max-w-[780px]"
+            className="mt-1.5 font-oswald text-[18px] sm:text-[22px] lg:text-[24px] font-normal text-[#ffffff] max-w-[780px]"
           >
             Custom challenge coins with free design, no mold fees, and fast production.
           </motion.p>
         </div>
 
-        {/* 3D Cylindrical Coverflow Coin Carousel */}
-        <div className="relative z-10 w-full mt-4 lg:mt-6">
-          <HeroCoverflow />
+        {/* 3D Curved 3:4 Portrait Gallery */}
+        <div className="relative z-10 w-full my-auto">
+          <CurvedGallery3D items={ASSETS.heroGallery} />
         </div>
 
-        {/* SHOP NOW Button centered right below the center coin */}
-        <div className="relative z-20 flex justify-center mt-4 lg:mt-6">
+        {/* SHOP NOW Button centered near bottom */}
+        <div className="relative z-20 flex justify-center">
           <Link to="/shop-challenge-coins/" className="fl-btn-gold w-[285px] h-[52px]">
             SHOP NOW
           </Link>
@@ -147,7 +79,7 @@ export default function Home() {
 
       {/* Section 2: Federal Vendor Strip */}
       <section className="w-full bg-[#343916] min-h-[30px] flex items-center justify-center py-2 px-4 overflow-hidden">
-        <div className="max-w-[1140px] w-full flex items-center justify-center gap-8 overflow-x-auto whitespace-nowrap">
+        <div className="max-w-[1140px] w-full flex items-center justify-center gap-8 overflow-hidden whitespace-nowrap">
           {[0, 1].map((i) => (
             <span
               key={i}
