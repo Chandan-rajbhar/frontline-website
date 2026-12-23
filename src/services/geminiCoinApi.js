@@ -6,10 +6,7 @@ import {
   PRODUCT_TYPES,
 } from '../data/coinForgeConfig';
 
-const REFERENCE_GEMINI_PROXY =
-  typeof window !== 'undefined' && window.location.hostname === 'localhost'
-    ? '/api/gemini'
-    : 'https://frontline-3d-coins.pages.dev/api/gemini';
+const REFERENCE_GEMINI_PROXY = '/api/gemini';
 const USER_KEY_STORAGE = 'fl_gemini_api_key';
 
 export function getSavedGeminiKey() {
