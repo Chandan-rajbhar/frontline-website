@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fl-color-primary: #4b5320;
+  --fl-color-dark-olive: #343916;
+  --fl-color-muted-olive: #495338;
+  --fl-color-secondary: #ffcd01;
+  --fl-color-navy-dark: #1b252f;
+  --fl-color-footer-black: #111111;
+  --fl-color-charcoal: #0c0b0b;
+  --fl-color-offwhite: #f0f0f0;
+  --fl-color-cream: #fcf6eb;
+  --fl-color-text-dark: #353434;
+  --fl-color-text-gray: #404040;
+  --fl-color-dropdown-text: #33373d;
+  --fl-color-dropdown-hover: #3f444b;
+
+  --fl-font-heading: 'Oswald', sans-serif;
+  --fl-font-body: 'DM Sans', sans-serif;
+  --fl-font-accent: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  font-family: var(--fl-font-body);
+  color: var(--fl-color-text-dark);
+  overflow-x: hidden;
+}
+
+.fl-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffcd01;
+  color: #343916;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border: 3px double #0c0b0b;
+  border-radius: 10px;
+  padding: 16px 45px 17px 47px;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.fl-btn-gold:hover {
+  background-color: #f2c200;
+  transform: translateY(-1px);
+}
+
+.fl-btn-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffcd01;
+  color: #343916;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 10px;
+  padding: 16px 45px 17px 47px;
+  width: 240px;
+  height: 52px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fl-btn-header-cta:hover {
+  background-color: #f2c200;
+}
+
+.fl-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 48px;
+}
